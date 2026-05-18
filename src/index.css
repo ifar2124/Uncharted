@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #F5EFE0;
+  --dark: #1A1208;
+  --gold: #C9922A;
+  --rust: #B84A1E;
+  --moss: #3D5A3E;
+  --warm-white: #FAF6EE;
+  --text: #2C1F0E;
+  --light-text: #7A6548;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Barlow', sans-serif; background: var(--warm-white); color: var(--text); overflow-x: hidden; }
+
+.divider {
+  width: 48px; height: 3px;
+  background: linear-gradient(to right, var(--gold), var(--rust));
+  margin: 1.2rem 0 2rem;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(6px); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.hero-badge  { animation: fadeUp 0.8s ease both; }
+.hero-title  { animation: fadeUp 0.9s 0.15s ease both; }
+.hero-sub    { animation: fadeUp 1s 0.3s ease both; }
+.hero-cta    { animation: fadeUp 1s 0.45s ease both; }
+.hero-scroll { animation: bounce 2s infinite; }
